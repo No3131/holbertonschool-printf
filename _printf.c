@@ -2,11 +2,11 @@
 #include "main.h"
 
 /**
- * handle_spec - appelle la fonction associee a un specificateur
- * @c: le caractere qui suit le '%'
- * @args: la liste des arguments
+ * handle_spec - calls the function associated with a specifier
+ * @c: the character following the '%'
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches, ou -1 si specificateur inconnu
+ * Return: number of characters printed, or -1 if the specifier is unknown
  */
 static int handle_spec(char c, va_list args)
 {
@@ -27,11 +27,11 @@ static int handle_spec(char c, va_list args)
 }
 
 /**
- * _printf - produit une sortie selon un format
- * @format: chaine de format (peut contenir des specificateurs)
+ * _printf - produces output according to a format
+ * @format: format string (may contain conversion specifiers)
  *
- * Return: nombre de caracteres affiches (sans le '\0' final),
- * ou -1 en cas d'erreur
+ * Return: number of characters printed (excluding the null byte),
+ * or -1 on error
  */
 int _printf(const char *format, ...)
 {

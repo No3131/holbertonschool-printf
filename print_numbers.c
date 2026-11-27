@@ -2,12 +2,12 @@
 #include "main.h"
 
 /**
- * print_unsigned_base - affiche un nombre non signe dans une base donnee
- * @n: le nombre a afficher
- * @base: la base (8, 10 ou 16)
- * @upper: 1 pour des lettres majuscules en hexadecimal, 0 sinon
+ * print_unsigned_base - prints an unsigned number in a given base
+ * @n: the number to print
+ * @base: the base (8, 10 or 16)
+ * @upper: 1 for uppercase hexadecimal letters, 0 otherwise
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_unsigned_base(unsigned long n, unsigned int base, int upper)
 {
@@ -21,10 +21,10 @@ int print_unsigned_base(unsigned long n, unsigned int base, int upper)
 }
 
 /**
- * print_int - affiche un entier signe (%d et %i)
- * @args: la liste des arguments
+ * print_int - prints a signed integer (%d and %i)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_int(va_list args)
 {
@@ -43,10 +43,10 @@ int print_int(va_list args)
 }
 
 /**
- * print_unsigned - affiche un unsigned int en decimal (%u)
- * @args: la liste des arguments
+ * print_unsigned - prints an unsigned int in decimal (%u)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_unsigned(va_list args)
 {
@@ -54,10 +54,10 @@ int print_unsigned(va_list args)
 }
 
 /**
- * print_octal - affiche un unsigned int en octal (%o)
- * @args: la liste des arguments
+ * print_octal - prints an unsigned int in octal (%o)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_octal(va_list args)
 {

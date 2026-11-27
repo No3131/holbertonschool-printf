@@ -2,10 +2,10 @@
 #include "main.h"
 
 /**
- * print_char - affiche un caractere (%c)
- * @args: la liste des arguments
+ * print_char - prints a character (%c)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_char(va_list args)
 {
@@ -15,10 +15,10 @@ int print_char(va_list args)
 }
 
 /**
- * print_string - affiche une chaine (%s)
- * @args: la liste des arguments
+ * print_string - prints a string (%s)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_string(va_list args)
 {
@@ -33,8 +33,8 @@ int print_string(va_list args)
 }
 
 /**
- * print_percent - affiche un signe pourcentage (%%)
- * @args: la liste des arguments (non utilisee)
+ * print_percent - prints a percent sign (%%)
+ * @args: the list of arguments (unused)
  *
  * Return: 1
  */

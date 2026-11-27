@@ -5,9 +5,9 @@
 #include <stddef.h>
 
 /**
- * struct spec - associe un specificateur a sa fonction d'affichage
- * @c: le caractere du specificateur (ex: 'd')
- * @f: pointeur vers la fonction qui gere ce specificateur
+ * struct spec - associates a specifier with its print function
+ * @c: the specifier character (e.g. 'd')
+ * @f: pointer to the function that handles this specifier
  */
 typedef struct spec
 {

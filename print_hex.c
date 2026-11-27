@@ -1,10 +1,10 @@
 #include "main.h"
 
 /**
- * print_hex - affiche un unsigned int en hexadecimal minuscule (%x)
- * @args: la liste des arguments
+ * print_hex - prints an unsigned int in lowercase hexadecimal (%x)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_hex(va_list args)
 {
@@ -12,10 +12,10 @@ int print_hex(va_list args)
 }
 
 /**
- * print_HEX - affiche un unsigned int en hexadecimal majuscule (%X)
- * @args: la liste des arguments
+ * print_HEX - prints an unsigned int in uppercase hexadecimal (%X)
+ * @args: the list of arguments
  *
- * Return: nombre de caracteres affiches
+ * Return: number of characters printed
  */
 int print_HEX(va_list args)
 {
