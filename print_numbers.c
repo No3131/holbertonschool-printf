@@ -2,22 +2,24 @@
 #include "main.h"
 
 /**
- * print_unsigned_base - prints an unsigned number in a given base
+ * print_base - prints an unsigned number in any base
  * @n: the number to print
- * @base: the base (8, 10 or 16)
- * @upper: 1 for uppercase hexadecimal letters, 0 otherwise
+ * @base: the base to use (8, 10 or 16)
+ * @digits: the digits of the base, for example "0123456789"
  *
+ * Description: the function calls itself to print the left digits
+ * first, then prints the last digit.
  * Return: number of characters printed
  */
-int print_unsigned_base(unsigned long n, unsigned int base, int upper)
+int print_base(unsigned long n, unsigned int base, char *digits)
 {
-	char *digits = upper ? "0123456789ABCDEF" : "0123456789abcdef";
 	int count = 0;
 
 	if (n >= base)
-		count += print_unsigned_base(n / base, base, upper);
-	count += write(1, &digits[n % base], 1);
-	return (count);
+		count = print_base(n / base, base, digits);
+
+	write(1, &digits[n % base], 1);
+	return (count + 1);
 }
 
 /**
@@ -29,37 +31,38 @@ int print_unsigned_base(unsigned long n, unsigned int base, int upper)
 int print_int(va_list args)
 {
 	int n = va_arg(args, int);
-	unsigned long m;
+	unsigned int num = n;
 	int count = 0;
 
 	if (n < 0)
 	{
-		count += write(1, "-", 1);
-		m = -(long)n;
+		write(1, "-", 1);
+		count++;
+		/* Works even for INT_MIN, because num is unsigned */
+		num = -num;
 	}
-	else
-		m = n;
-	return (count + print_unsigned_base(m, 10, 0));
+
+	return (count + print_base(num, 10, "0123456789"));
 }
 
 /**
- * print_unsigned - prints an unsigned int in decimal (%u)
+ * print_unsigned - prints an unsigned integer in decimal (%u)
  * @args: the list of arguments
  *
  * Return: number of characters printed
  */
 int print_unsigned(va_list args)
 {
-	return (print_unsigned_base(va_arg(args, unsigned int), 10, 0));
+	return (print_base(va_arg(args, unsigned int), 10, "0123456789"));
 }
 
 /**
- * print_octal - prints an unsigned int in octal (%o)
+ * print_octal - prints an unsigned integer in octal (%o)
  * @args: the list of arguments
  *
  * Return: number of characters printed
  */
 int print_octal(va_list args)
 {
-	return (print_unsigned_base(va_arg(args, unsigned int), 8, 0));
+	return (print_base(va_arg(args, unsigned int), 8, "01234567"));
 }

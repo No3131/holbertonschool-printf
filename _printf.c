@@ -2,65 +2,81 @@
 #include "main.h"
 
 /**
- * handle_spec - calls the function associated with a specifier
- * @c: the character following the '%'
+ * print_conversion - finds and calls the function for a conversion
+ * @letter: the character that comes after '%'
  * @args: the list of arguments
  *
- * Return: number of characters printed, or -1 if the specifier is unknown
+ * Return: number of characters printed
  */
-static int handle_spec(char c, va_list args)
+int print_conversion(char letter, va_list args)
 {
-	spec_t specs[] = {
-		{'c', print_char}, {'s', print_string}, {'%', print_percent},
-		{'d', print_int}, {'i', print_int}, {'u', print_unsigned},
-		{'o', print_octal}, {'x', print_hex}, {'X', print_HEX},
+	format_t formats[] = {
+		{'c', print_char},
+		{'s', print_string},
+		{'%', print_percent},
+		{'d', print_int},
+		{'i', print_int},
+		{'u', print_unsigned},
+		{'o', print_octal},
+		{'x', print_hex},
+		{'X', print_HEX},
+		{'p', print_pointer},
 		{'\0', NULL}
 	};
-	int i;
+	int i = 0;
 
-	for (i = 0; specs[i].c != '\0'; i++)
+	while (formats[i].letter != '\0')
 	{
-		if (specs[i].c == c)
-			return (specs[i].f(args));
+		if (formats[i].letter == letter)
+			return (formats[i].print(args));
+		i++;
 	}
-	return (-1);
+
+	/* Unknown conversion: print it as it is, for example "%r" */
+	write(1, "%", 1);
+	write(1, &letter, 1);
+	return (2);
 }
 
 /**
- * _printf - produces output according to a format
- * @format: format string (may contain conversion specifiers)
+ * _printf - prints output according to a format
+ * @format: the string to print, may contain conversions
  *
- * Return: number of characters printed (excluding the null byte),
- * or -1 on error
+ * Return: number of characters printed, or -1 on error
  */
 int _printf(const char *format, ...)
 {
 	va_list args;
-	int i, ret, count = 0;
+	int i = 0;
+	int count = 0;
 
 	if (format == NULL)
 		return (-1);
 
 	va_start(args, format);
-	for (i = 0; format[i] != '\0'; i++)
+
+	while (format[i] != '\0')
 	{
 		if (format[i] != '%')
 		{
-			count += write(1, &format[i], 1);
-			continue;
+			/* Normal character: print it */
+			write(1, &format[i], 1);
+			count++;
 		}
-		if (format[i + 1] == '\0')
+		else
 		{
-			va_end(args);
-			return (-1);
+			/* A '%' alone at the end of the string is an error */
+			if (format[i + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+			i++;
+			count += print_conversion(format[i], args);
 		}
 		i++;
-		ret = handle_spec(format[i], args);
-		if (ret == -1)
-			count += write(1, &format[i - 1], 2);
-		else
-			count += ret;
 	}
+
 	va_end(args);
 	return (count);
 }
