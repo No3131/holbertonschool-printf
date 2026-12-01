@@ -5,13 +5,14 @@
  * print_char - prints a character (%c)
  * @args: the list of arguments
  *
- * Return: number of characters printed
+ * Return: 1 (one character printed)
  */
 int print_char(va_list args)
 {
-	char c = (char)va_arg(args, int);
+	char c = va_arg(args, int);
 
-	return (write(1, &c, 1));
+	write(1, &c, 1);
+	return (1);
 }
 
 /**
@@ -22,24 +23,28 @@ int print_char(va_list args)
  */
 int print_string(va_list args)
 {
-	char *s = va_arg(args, char *);
+	char *str = va_arg(args, char *);
 	int len = 0;
 
-	if (s == NULL)
-		s = "(null)";
-	while (s[len] != '\0')
+	if (str == NULL)
+		str = "(null)";
+
+	while (str[len] != '\0')
 		len++;
-	return (write(1, s, len));
+
+	write(1, str, len);
+	return (len);
 }
 
 /**
  * print_percent - prints a percent sign (%%)
- * @args: the list of arguments (unused)
+ * @args: the list of arguments (not used)
  *
- * Return: 1
+ * Return: 1 (one character printed)
  */
 int print_percent(va_list args)
 {
 	(void)args;
-	return (write(1, "%", 1));
+	write(1, "%", 1);
+	return (1);
 }
